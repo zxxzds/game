@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Original SWF</title>
+<style>
+  body{margin:0;background:#1a1a1a;display:flex;flex-direction:column;
+       justify-content:center;align-items:center;height:100vh;gap:12px;
+       font:13px system-ui;color:#999}
+  #stage{width:672px;height:504px;background:#000;
+         box-shadow:0 0 0 1px #3a3a3a, 0 10px 40px rgba(0,0,0,.7)}
+  #stage ruffle-player,#stage object,#stage embed{width:672px;height:504px;display:block}
+</style></head>
+<body>
+<div id="stage">
+  <object type="application/x-shockwave-flash" data="game.swf" width="672" height="504">
+    <param name="movie" value="game.swf">
+    <param name="quality" value="high">
+    <param name="allowScriptAccess" value="always">
+    <param name="wmode" value="window">
+    <embed src="game.swf" width="672" height="504"
+           quality="high" allowScriptAccess="always" wmode="window"
+           type="application/x-shockwave-flash">
+  </object>
+</div>
+<div id="info">loading…</div>
+<script src="../node_modules/@ruffle-rs/ruffle/ruffle.js"></script>
+<script>
+  window.RufflePlayer = window.RufflePlayer || {};
+  window.RufflePlayer.config = {
+    preferredRenderer: "canvas",
+    letterbox: "off",
+    warnWhenUnsupported: false,
+    contextMenu: false,
+    logLevel: "warn",
+    autoplay: "on",
+    upgradeToSilentDecls: true,
+    playerVersion: "32.0.0"
+  };
+  // polyfill scans for <object>/<embed> automatically
+  const rp = window.RufflePlayer;
+  if (typeof rp.polyfill === "function") rp.polyfill();
+  else if (rp.playerPolyfill) rp.playerPolyfill();
+  setTimeout(() => {
+    const st = document.getElementById("stage");
+    const active = st.querySelector("ruffle-player, ruffle-object");
+    document.getElementById("info").textContent =
+      "672 × 504 · 32 fps · " + (active ? "ruffle active" : "no ruffle player yet");
+    window.__stage = st;
+  }, 2500);
+</script>
+</body></html>

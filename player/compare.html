@@ -1,0 +1,21 @@
+﻿<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Compare</title>
+<style>
+  body{margin:0;background:#101318;color:#9fb4c8;font:12px system-ui;
+       display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px}
+  .row{display:flex;gap:20px}
+  .col{display:flex;flex-direction:column;gap:4px;align-items:center}
+  .col h3{margin:0;font-size:12px;color:#4fe3ff;letter-spacing:.1em}
+  .stage{width:672px;height:504px;background:#000;box-shadow:0 0 0 1px #3a4450}
+  iframe{border:0;width:672px;height:504px;display:block}
+  #remake{width:672px;height:504px}
+</style></head>
+<body>
+<div class="row">
+  <div class="col"><h3>ORIGINAL (游戏.swf via Ruffle)</h3>
+    <div class="stage"><iframe src="index.html"></iframe></div></div>
+  <div class="col"><h3>HTML5 REMAKE</h3>
+    <div class="stage"><iframe id="remake" src="../index.html"></iframe></div></div>
+</div>
+</body></html>
+
