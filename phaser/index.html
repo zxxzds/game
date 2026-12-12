@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -34,7 +34,7 @@
   </div>
   <div id="bar">
     <span>XENO TACTIC · Phaser 4 port of 游戏.swf</span>
-    <span>672 × 504 · 32 fps</span>
+    <span id="footfps">672 × 504 · 32/32</span>
     <button class="mini" id="btnMute">MUTE</button>
     <button class="mini" id="btnReset">RESET SAVE</button>
   </div>
@@ -44,5 +44,24 @@
 <script src="../src/js/data.js"></script>
 <script src="src/game.js"></script>
 <script src="src/main.js"></script>
+<script>
+// Original SWF fps field (DefineEditText chid 460 "fps", sprite 461):
+// floor(1000 * frames / ms) + "/" + 32  ->  live "N/32" readout.
+(function () {
+  var el = document.getElementById('footfps');
+  if (!el) return;
+  var n = 0, t0 = performance.now();
+  function loop() {
+    n++;
+    var now = performance.now(), dt = now - t0;
+    if (dt >= 1000) {
+      el.textContent = '672 × 504 · ' + Math.floor(1000 * n / dt) + '/32';
+      n = 0; t0 = now;
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
 </body>
 </html>

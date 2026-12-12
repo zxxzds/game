@@ -51,9 +51,9 @@
       tiers: [
         { name: 'VULCAN TURRET',  desc: 'Basic gun turret.',                                cost: 5,   interval: 48, range: 60,  damage: 10,  splash: 0,  slow: 0,  paral: 0 },
         { name: 'VULCAN TURRET 2', desc: 'Adds more damage.',                               cost: 20,  interval: 48, range: 60,  damage: 20,  splash: 0,  slow: 0,  paral: 0 },
-        { name: 'VULCAN TURRET 3', desc: 'Increases damage.',                               cost: 30,  interval: 48, range: 60,  damage: 40,  splash: 0,  slow: 0,  paral: 0 },
-        { name: 'VULCAN TURRET 4', desc: 'Increases damage.',                               cost: 50,  interval: 48, range: 60,  damage: 80,  splash: 0,  slow: 0,  paral: 0 },
-        { name: 'VULCAN TURRET 5', desc: 'Increases damage.',                               cost: 100, interval: 48, range: 60,  damage: 160, splash: 0,  slow: 0,  paral: 0 },
+        { name: 'VULCAN TURRET 3', desc: 'Adds more damage.',                               cost: 30,  interval: 48, range: 60,  damage: 40,  splash: 0,  slow: 0,  paral: 0 },
+        { name: 'VULCAN TURRET 4', desc: 'Adds more damage.',                               cost: 50,  interval: 48, range: 60,  damage: 80,  splash: 0,  slow: 0,  paral: 0 },
+        { name: 'VULCAN TURRET 5', desc: 'Adds more damage.',                               cost: 100, interval: 48, range: 60,  damage: 160, splash: 0,  slow: 0,  paral: 0 },
         { name: 'VULCAN TOWER',   desc: 'Turns into a sniper tower. Final upgrade.',        cost: 200, interval: 64, range: 180, damage: 400, splash: 0,  slow: 0,  paral: 0 }
       ]
     },
@@ -80,10 +80,10 @@
       projectile: 'sun',
       tiers: [
         { name: 'MISSILE TURRET',  desc: 'Slow firing. Damages an area on the ground.',     cost: 20,  interval: 72, range: 90,  damage: 8,   splash: 35, slow: 0, paral: 0 },
-        { name: 'MISSILE TURRET 2', desc: 'Increases damage by +90%.',                      cost: 35,  interval: 72, range: 100, damage: 16,  splash: 40, slow: 0, paral: 0 },
-        { name: 'MISSILE TURRET 3', desc: 'Increases damage by +90%.',                      cost: 70,  interval: 72, range: 110, damage: 32,  splash: 45, slow: 0, paral: 0 },
-        { name: 'MISSILE TURRET 4', desc: 'Increases damage by +90%.',                      cost: 130, interval: 72, range: 120, damage: 64,  splash: 55, slow: 0, paral: 0 },
-        { name: 'MISSILE TURRET 5', desc: 'Increases damage by +90%.',                      cost: 240, interval: 72, range: 130, damage: 128, splash: 60, slow: 0, paral: 0 },
+        { name: 'MISSILE TURRET 2', desc: 'Increases damage, splash and range.',            cost: 35,  interval: 72, range: 100, damage: 16,  splash: 40, slow: 0, paral: 0 },
+        { name: 'MISSILE TURRET 3', desc: 'Increases damage, splash and range.',            cost: 70,  interval: 72, range: 110, damage: 32,  splash: 45, slow: 0, paral: 0 },
+        { name: 'MISSILE TURRET 4', desc: 'Increases damage, splash and range.',            cost: 130, interval: 72, range: 120, damage: 64,  splash: 55, slow: 0, paral: 0 },
+        { name: 'MISSILE TURRET 5', desc: 'Increases damage, splash and range.',            cost: 240, interval: 72, range: 130, damage: 128, splash: 60, slow: 0, paral: 0 },
         { name: 'MISSILE TOWER',   desc: 'Increases damage, splash and range. Final upgrade.', cost: 400, interval: 72, range: 140, damage: 256, splash: 65, slow: 0, paral: 0 }
       ]
     },
@@ -96,11 +96,11 @@
       antiAir: true,
       tiers: [
         { name: 'DCA ', desc: 'DCA.only for flying aliens.',                                cost: 50,  interval: 18, range: 60, damage: 20,  splash: 0,  slow: 0, paral: 0 },
-        { name: 'DCA 2', desc: 'Increases damage by +90%.',                                 cost: 80,  interval: 18, range: 60, damage: 40,  splash: 0,  slow: 0, paral: 0 },
-        { name: 'DCA 3', desc: 'Adds splash.',                                              cost: 130, interval: 18, range: 65, damage: 80,  splash: 5,  slow: 0, paral: 0 },
-        { name: 'DCA 4', desc: 'Increases damage by +90%.',                                 cost: 205, interval: 18, range: 65, damage: 160, splash: 10, slow: 0, paral: 0 },
-        { name: 'DCA 5', desc: 'Increases damage by +90%.',                                 cost: 330, interval: 18, range: 70, damage: 320, splash: 15, slow: 0, paral: 0 },
-        { name: 'ThW TOWER', desc: 'Increases damage and range. Final upgrade.',            cost: 640, interval: 12, range: 75, damage: 480, splash: 20, slow: 0, paral: 0 }
+        { name: 'DCA 2', desc: 'Increases damage.',                                 cost: 80,  interval: 18, range: 60, damage: 40,  splash: 0,  slow: 0, paral: 0 },
+        { name: 'DCA 3', desc: 'Increases damage, range and adds splash.',                                              cost: 130, interval: 18, range: 65, damage: 80,  splash: 5,  slow: 0, paral: 0 },
+        { name: 'DCA 4', desc: 'Increases damage and splash.',                                 cost: 205, interval: 18, range: 65, damage: 160, splash: 10, slow: 0, paral: 0 },
+        { name: 'DCA 5', desc: 'Increases damage, splash and range.',                                 cost: 330, interval: 18, range: 70, damage: 320, splash: 15, slow: 0, paral: 0 },
+        { name: 'ThW TOWER', desc: 'Increases damage, splash and range. Final upgrade.',            cost: 640, interval: 12, range: 75, damage: 480, splash: 20, slow: 0, paral: 0 }
       ]
     },
     {
@@ -126,10 +126,10 @@
       projectile: 'beam',
       tiers: [
         { name: 'SONIC TURRET',  desc: 'Damages the area around it, plus a chance to paralyze.', cost: 30,  interval: 52, range: 40, damage: 10,  splash: 40, slow: 0,  paral: 4 },
-        { name: 'SONIC TURRET 2', desc: 'Increases damage by +90%.',                      cost: 55,  interval: 52, range: 40, damage: 20,  splash: 40, slow: 0,  paral: 6 },
-        { name: 'SONIC TURRET 3', desc: 'Increases damage by +90%.',                      cost: 105, interval: 52, range: 40, damage: 40,  splash: 40, slow: 0,  paral: 10 },
-        { name: 'SONIC TURRET 4', desc: 'Increases damage by +90%.',                      cost: 205, interval: 52, range: 40, damage: 80,  splash: 40, slow: 0,  paral: 13 },
-        { name: 'SONIC TURRET 5', desc: 'Increases damage by +90%.',                      cost: 390, interval: 52, range: 40, damage: 160, splash: 40, slow: 0,  paral: 15 },
+        { name: 'SONIC TURRET 2', desc: '6% paralyze, increases damage.',             cost: 55,  interval: 52, range: 40, damage: 20,  splash: 40, slow: 0,  paral: 6 },
+        { name: 'SONIC TURRET 3', desc: '10% paralyze, increases damage.',            cost: 105, interval: 52, range: 40, damage: 40,  splash: 40, slow: 0,  paral: 10 },
+        { name: 'SONIC TURRET 4', desc: '13% paralyze, increases damage.',            cost: 205, interval: 52, range: 40, damage: 80,  splash: 40, slow: 0,  paral: 13 },
+        { name: 'SONIC TURRET 5', desc: '15% paralyze, increases damage.',            cost: 390, interval: 52, range: 40, damage: 160, splash: 40, slow: 0,  paral: 15 },
         { name: 'HYPERSONIC TOWER', desc: '20% paralyze, increases damage. Final upgrade.', cost: 745, interval: 44, range: 40, damage: 320, splash: 40, slow: 0, paral: 20 }
       ]
     }
@@ -173,22 +173,44 @@
     speedFactor: { 1: 2.2, 2: 2.2, 3: 2.2, 4: 2.1 }
   };
 
+  // ── Original wave model (aso#57425:3792-4306; agent-1 round 12) ──────────
+  // Base hp per mission (r4): M1/M2/M5 = 20, M3/M4 = 30, M6 fallback 20.
+  // Speed escalation (r18): 2.2 for M1-M3/M5, 2.1 for M4; applied once per
+  // completed 7-wave cycle while n < 50 (aso#57425:4149-4167).
+  // Normal waves cycle 7 positions; position 6 (n%7===5) is the BOSS wave and
+  // position 7 (n%7===6) is a FLYING wave (aso#57425:4011-4081). n48 = flying
+  // boss hp x12; n49 = swarm of 30 at hp base/1.3. Counts (aso#57846): 20,
+  // except position 3 -> 1. M1 override n>=8: count 25, one line, no flying
+  // (aso#57425:4086-4109). Spawn gap scales with the hp number: batch 2,
+  // interval = hp/2 frames (aso#57425:4687-4693, Creep:1345) -> /64 seconds.
+  const CYCLE_HP = [1, 1.33, 1.5, 1.66, 1.8, 3, 2];
+
+  function waveBase(mission) {
+    const id = mission.id;
+    return { r4: (id === 3 || id === 4) ? 30 : 20, r18: id === 4 ? 2.1 : 2.2 };
+  }
+
   function waveTable(mission, n) {
-    const paths = mission.paths;
-    const hpMult = mission.hpMult;
-    // Boss / special waves shared by all missions
-    if (n === 48) return { count: 1 * paths, hp: 12, gap: 2.0 };
-    if (n === 49) return { count: Math.round(30 * paths / (hpMult / 1.3)), hp: 1.3, gap: 0.5 };
-    if (n >= 50)  return { count: 4 * paths, hp: 3, gap: 0.8 };
-    // Mission 1 overrides for waves 9..16 (0-based)
-    if (mission.id === 1 && n >= 8 && n <= 15) {
-      const t = n - 7;                       // 1..8
-      const cnt = [10, 10, 10, 10, 4, 10, 10, 10][n - 8] || 10;
-      return { count: cnt, hp: 1 + t * 0.25, gap: 0.7 };
+    const { r4, r18 } = waveBase(mission);
+    const esc = n < 50 ? Math.pow(r18, Math.floor(n / 7)) : 1;
+    const hpNum = (m) => {
+      let v = r4 * esc * m;
+      if (mission.id !== 1 && m < 3) v /= 2;   // ground waves hp /2 (non-M1)
+      return Math.round(v);
+    };
+    const gap = (v) => Math.max(0.25, v / 64);
+    const pos = n % 7;
+    let out;
+    if (n === 48) out = { count: 20, hp: 12, hpNum: hpNum(12), gap: gap(hpNum(12)), lines: 1, flying: true, boss: true };
+    else if (n === 49) out = { count: 30, hp: 1 / 1.3, hpNum: hpNum(1 / 1.3), gap: gap(hpNum(1 / 1.3)), lines: 1, flying: false, boss: false };
+    else if (pos === 5) out = { count: 20, hp: 3, hpNum: hpNum(3), gap: gap(hpNum(3)), lines: mission.id < 3 ? 3 : 2, flying: false, boss: true };
+    else if (pos === 6) out = { count: 20, hp: 2, hpNum: hpNum(2), gap: gap(hpNum(2)), lines: 1, flying: true, boss: false };
+    else if (pos === 2) out = { count: 1, hp: 1.5, hpNum: hpNum(1.5), gap: gap(hpNum(1.5)), lines: 1, flying: false, boss: false };
+    else out = { count: 20, hp: CYCLE_HP[pos], hpNum: hpNum(CYCLE_HP[pos]), gap: gap(hpNum(CYCLE_HP[pos])), lines: 1, flying: false, boss: false };
+    if (mission.id === 1 && n >= 8) {           // M1 special case
+      out = Object.assign({}, out, { count: 25, lines: 1, flying: false });
     }
-    // Default: 10 aliens per path line, escalating hp
-    const hp = 1.33 + Math.min(0.67, n * 0.02);
-    return { count: 10 * paths, hp, gap: 0.7 };
+    return out;
   }
 
   // ── Missions ─────────────────────────────────────────────────────────────
@@ -306,7 +328,7 @@
   function buildWave(mission, waveIndex) {
     const t = waveTable(mission, waveIndex);
     const lines = mission.lines;
-    const perLine = Math.max(2, Math.round(t.count / lines));
+    const perLine = Math.max(1, Math.round(t.count / lines));
 
     // Species available grow with progress; bias toward strongest.
     const progress = waveIndex / Math.max(1, mission.waves - 1);
@@ -328,17 +350,17 @@
         );
         species.push(ALIENS[idx]);
       }
-      groups.push({ line: l, species, gap: t.gap, hpMult: t.hp });
+      groups.push({ line: l, species, gap: t.gap, hpMult: t.hp, flying: !!t.flying });
     }
 
-    // Every 10th wave is a boss wave: one very tough alien.
-    const boss = (waveIndex + 1) % 10 === 0;
-    if (boss) {
+    // Boss waves: cycle position 6 (every 7th) plus n48/n49 specials carry
+    // t.boss; one very tough alien rides the last group.
+    if (t.boss) {
       const b = ALIENS[Math.min(ALIENS.length - 1, maxSpecies + 2)];
-      groups.push({ line: 0, species: [b], gap: 1.2, boss: true, hpMult: t.hp * 4 });
+      groups.push({ line: 0, species: [b], gap: 1.2, boss: true, hpMult: t.hp, flying: !!t.flying });
     }
 
-    return { index: waveIndex, groups, boss };
+    return { index: waveIndex, groups, boss: !!t.boss };
   }
 
   // ── Paths ────────────────────────────────────────────────────────────────

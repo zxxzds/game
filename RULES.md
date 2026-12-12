@@ -71,6 +71,16 @@ SPEED 栏 = 词：`<7 VERY FAST / <13 FAST / <37 NORMAL / <61 SLOW / 否则 VERY
 - 结果屏：MISSION FAILED / -MAIN MENU- / -MORE GAMES-（cid478-483）✓。
 - 面板：选中塔显示 name/desc/COST/RANGE/SPEED(词)/DAMAGE + SELL/UPGRADE；palette **无价格数字**（价格只在面板里）✓（本次移除复刻版的价格行）。
 - 波标签规则（aso#00740:53-118）：FLYING / FAST / GROUP / SPAWN / NORMAL / BOSS —— 复刻未显示标签（附加差异）。
+- **UI/flow 全库挖掘（第十二轮 agent-4）**：
+  - 状态机 = 主时间轴 8 帧：f1 loading（`SharedObject.getLocal("xenotactic",1)` → `_root.biscuit`，frame_1 DoAction:22156-22177）/ f3 title / f6 任务选择 / f7 quit 确认 / f8 help；play 内容为 script 挂载（f4/f5 黑帧）。PAUSE/RESUME 为 in-play 状态非帧（aso#57425:585-670，banner 槽显 "PAUSE"/"RESUME"）。
+  - **fps 字段（UNKNOWN #5 解决）**：DefineEditText chid460 `vn:"fps"`（sprite 461，f6 dpt139）；enterFrame = `floor(1000*frames/ms) + "/" + 32` → 实测 fps/32。复刻页脚补活 fps（"N/32"）。
+  - **banner 槽标签集**：START / PAUSE / RESUME / "" / "GRID" / "NO GRID"（aso#57425:507,591,609,642,665,690,1018,1027）；原版**无 WAVE n/m 文本**（我们的 WAVE 横幅 = 复刻补充）；GRID/NO GRID = 未证功能的网格开关标签（UNKNOWN）。
+  - 吸附阈值确认：cross-mid-line = `cellSize/2+2` 才进上一格（aso#91967:1660-1690）；无效预览 = **红 0xFF1010 α80**（:1416）。
+  - 存档：SharedObject("xenotactic",1) 全库唯一 SharedObject；观察到字段仅 `muted`（controller :74,127,256）；flush 点未观察 → 复刻 localStorage 全量存档为超集。
+  - 未证角色：462/463=quit YES/NO（放置推断）、340/343/346 面板动作、291/329、palette 瓦片 353..363 ↔ 六族顺序。
+- **Tower 全库挖掘（第十二轮 agent-3）**：36 行 stat 表与 data.js 全等 ✓（aso#57425:4322-4600；字段 c1=cost c12=interval帧 c4=range c10=dmg c13=splash c7=slow c11=paral）。SPEED 词阈值 <7/<13/<37/<61/else（aso#38066:36-64）✓。弹速 = 10px/帧 = 320px/s 全族 homing（aso#42663:304-334）✓ 复刻一致。非 DCA 每 volley 4 发 ±7px 枪口偏移、DCA 单发（aso#25117 loc50e6b）✓ 复刻一致。**本轮修复**：(a) 描述串对齐 ConstantPool@aso#57425:6019（vulcan L3-5="Adds more damage."、missile L2-5="Increases damage, splash and range."、dca L2-L6、sonic L2-5="N% paralyze, increases damage."）；(b) sticky target = 每 creep 持 target 直至死亡/出持有者射程（aso#57425:1251-1253，release 点缺失→复刻以死亡/出射程释放）；(c) 炮口旋转 = 直设 _rotation（无 lerp，复刻原为 dt×12 平滑 → 改直设）；(d) sell = ToInteger(invested×0.75) vs p-code aso#20941 被 applyStats 覆写为当前级 cost 的歧义 → **保留 invested**（gold 扣减点未找到，aso#48231 候选，UNKNOWN）。
+- **波标签词逻辑（aso#77205\aso#00740:53-118）**：每 creep spec 计算 word：!aso#61051→aso#19386；!aso#79018(飞行)→"FLYING"；aso#08963>1→"FAST"；aso#57846<14→"GROUP"；aso#31106>1→"SPAWN"；else "NORMAL"；aso#99769<4 覆写 "BOSS"。word 随 attachMovie initObject 传给 creep clip（显示点未证）→ 复刻 WAVE n/m 横幅 = 文档化补充，保留。spawn 条目 = 打包十六进制整数经 aso#91125 位解码（:181-213）。
+- **波生成模型（第十二轮 agent-1，aso#57425:3792-4306）——本轮重写 waveTable/buildWave**：base hp r4 = M1/M2/M5 20、M3/M4 30、M6 20；r18 = 2.2（M4 2.1），n<50 时每完成一个 7 波循环 ×r18；普通波 7 位循环 hp ×[1, 1.33, 1.5, 1.66, 1.8, 3, 2]，pos6(=n%7==5) BOSS（lines M<3?3:2）、pos7 FLYING；n48 = 飞行 boss ×12、n49 = 30 群 hp/1.3；count = 20（pos3 → 1）；M1 n≥8 → 25/1 线/无飞行；非 M1 地面波 hp ÷2；n>49 尾段 r4×1.09。spawn = batch 2、interval = hp 值/2 帧（aso#57425:4687-4693 + Creep:1345）→ 复刻 gap = hpNum/64 秒（≥0.25）。波总数 SWF 默认 100（aso#09513 设置点未证）→ 保留任务卡 20/20/30/40/50/100。kill-gold per species 仍未挖到（ALIENS.gold = 文档化估计）。
 
 ## 5. 屏幕比对记录（FFDec 帧渲染 refs/frames/*.png）
 
@@ -132,3 +142,5 @@ SWF 能钉死的 = **结构事实 + 采样行为**；提不完的是**未采样�
 5. **欠定（最深一层）**：多套规则拟合同一批像素——路 1 格宽 / 走廊 2 格宽 / 掩码全拟合观测帧；SWF 钉死的是**采样状态**的行为，状态空间无限而工件有限，唯一判别器是用户实测（第十轮前的误拒链：road 拒建 → 路图连通 → 走廊图 → 走廊切割，每轮都由一张用户截图判别）。
 
 推论：§6 的 UNKNOWN（波次标签显示点、Alien 面板、swf 内 fps 字段、波中横幅）不是"漏读"，是**工件表面小于状态空间**的必然残差；只要用户继续玩出新约束类，残差就会再显形。可提取性好的部分（几何格、调色板、经济常数、PATHS 折线、footprint 扫描）共同点 = 每个都有观测锚点（像素 / 可读常数 / 扫描序列）。
+
+工具边界补记（第十二轮）：REA `inspect_artifact` 对 game.swf = `unsupported_target`（SWF 不在其格式表）→ SWF 逻辑提取走 FFDec 产物（pcode/ 全库 + swf_dump.txt ConstantPool + swf_tags.txt）+ Ruffle 活页 + refs/frames；REA 的价值在浏览器页与比对截图。pcode 全库挖掘分四路并行（wave/econ、creep、tower、ui-flow），结果并入本文件与两版代码。

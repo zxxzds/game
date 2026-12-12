@@ -410,7 +410,7 @@
       for (const g of this.pendingWave.groups) {
         let t = delay;
         for (const sp of g.species) {
-          this.spawnQueue.push({ at: t, species: sp, line: g.line, boss: !!g.boss, hpMult: g.hpMult });
+          this.spawnQueue.push({ at: t, species: sp, line: g.line, boss: !!g.boss, hpMult: g.hpMult, flying: !!g.flying });
           t += g.gap;
         }
         delay = t + 1.0;
@@ -488,7 +488,7 @@
         speed: s.species.speed,
         gold: s.species.gold,
         score: s.species.score,
-        flying: s.species.flying,
+        flying: !!(s.flying || s.species.flying),
         boss: !!s.boss,
         line: s.line,
         path,
@@ -564,23 +564,32 @@
         tw.cool -= dt;
         tw.anim += dt;
         const tier = tw.def.tiers[tw.level];
-        // Original targeting (aso#57425:1136-1309): FIRST candidate in list
-        // order within Euclidean range is kept; DCA only hits flying aliens.
-        let best = null;
-        for (const e of this.enemies) {
-          if (e.dead) continue;
-          if (tw.def.antiAir && !e.flying) continue;
-          if (Math.hypot(e.x - tw.x, e.y - tw.y) > tier.range) continue;
-          best = e;
-          break;
+        // Original targeting (aso#57425:1137-1311): first candidate in list
+        // order within Euclidean range is kept - no nearest/first/strongest
+        // comparison. Creeps that already carry a target are skipped (sticky
+        // per-creep assignment; release site not in p-code -> release on death
+        // or on leaving the holder's range). DCA only hits flying aliens.
+        // Rotation is set straight at the target (no lerp).
+        if (tw.hold && (tw.hold.dead ||
+            (tw.def.antiAir && !tw.hold.flying) ||
+            Math.hypot(tw.hold.x - tw.x, tw.hold.y - tw.y) > tier.range)) {
+          tw.hold.holdT = null;
+          tw.hold = null;
+        }
+        let best = tw.hold;
+        if (!best) {
+          for (const e of this.enemies) {
+            if (e.dead || e.holdT) continue;
+            if (tw.def.antiAir && !e.flying) continue;
+            if (Math.hypot(e.x - tw.x, e.y - tw.y) > tier.range) continue;
+            best = e;
+            break;
+          }
+          if (best) { best.holdT = tw; tw.hold = best; }
         }
         tw.target = best;
         if (best) {
-          const ang = Math.atan2(best.y - tw.y, best.x - tw.x);
-          let diff = ang - tw.angle;
-          while (diff > Math.PI) diff -= Math.PI * 2;
-          while (diff < -Math.PI) diff += Math.PI * 2;
-          tw.angle += diff * Math.min(1, dt * 12);
+          tw.angle = Math.atan2(best.y - tw.y, best.x - tw.x);
           if (tw.cool <= 0) {
             tw.cool = tier.interval / STAGE.FPS; // reload counted in FRAMES
             this._fire(tw, best, tier);
@@ -828,7 +837,7 @@
         // 2x2 footprint center = anchor + one full cell.
         x: GRID.ox + (gx + 1) * GRID.cell,
         y: GRID.oy + (gy + 1) * GRID.cell,
-        angle: 0, cool: 0, anim: 0, target: null,
+        angle: 0, cool: 0, anim: 0, target: null, hold: null,
         invested: cost
       });
       this.selected = this.towers[this.towers.length - 1];
@@ -852,6 +861,7 @@
       const tw = this.selected;
       if (!tw) return;
       this.gold += Math.floor(tw.invested * SELL_RATIO);
+      for (const e of this.enemies) if (e.holdT === tw) e.holdT = null;
       this.towers = this.towers.filter(t => t !== tw);
       this.selected = null;
       this.play('click', 0.4);
@@ -1282,9 +1292,9 @@
       const ok = this.buildable(a.gx, a.gy);
       const x = GRID.ox + a.gx * GRID.cell, y = GRID.oy + a.gy * GRID.cell;
       const s = GRID.cell * 2;
-      g.fillStyle(ok ? 0x7dff6a : 0xff5a4a, 0.22);
+      g.fillStyle(ok ? 0x7dff6a : 0xff1010, ok ? 0.22 : 0.31);
       g.fillRect(x + 1, y + 1, s - 2, s - 2);
-      g.lineStyle(2, ok ? hexToNum('#7dff6a') : hexToNum('#ff5a4a'), 1);
+      g.lineStyle(2, ok ? hexToNum('#7dff6a') : hexToNum('#ff1010'), 1);
       g.strokeRect(x + 1, y + 1, s - 2, s - 2);
     }
 
